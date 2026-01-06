@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./core/burger-menu.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <!--======= ВЕРХНЕЕ МЕНЮ =======-->
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./images/logo.svg" alt="logo" />
+          рассчитисто
+        </a>
+        <nav class="header_nav" id="siteNav">
+          <a href="#!" class="header_link">Виды услуг</a>
+          <a href="#!" class="header_link">О нас</a>
+          <a href="#!" class="button">Рассчитать</a>
+        </nav>
+        <button class="burger-menu" type="button">
+          <img class="burger-menu__icon" src="./images/burger.svg" alt="" />
+        </button>
+      </div>
+    </header>
+    <!--======= ОСНОВНОЙ КОНТЕНТ САЙТА =======-->
+    <main class="main">
+      <!--======= ПРИВЕТСТВЕННАЯ СЕКЦИЯ =======-->
+      <section class="welcome">
+        <div class="container">
+          <div class="welcome_desc">
+            <div class="welcome_head">
+              <h1 class="welcome_title">РАСЧЕТ</h1>
+              <h2 class="welcome_subtitle">ДОСТАВКИ ИЗ КИТАЯ</h2>
+            </div>
+            <p class="welcome_text">
+              Мы с удовольствием рассчитаем вам любую доставку за скромную
+              плату!
+            </p>
+            <a href="#!" class="button">Рассчитать</a>
+          </div>
+          <img src="./images/boxes image.png" alt="boxes" class="welcome_img" />
+        </div>
+      </section>
+      <!--======= СЕКЦИЯ ВИДОВ УСЛУГ =======-->
+      <section class="services">
+        <div class="container">
+          <div class="services_head">
+            <h2 class="services_title">Широкий Выбор Расчета Доставки</h2>
+            <p class="services_text">
+              Рассчитаем любой вид доставки из Китая точно и быстро
+            </p>
+          </div>
+          <div class="cards_wrapper">
+            <div class="service_card">
+              <img
+                src="./images/ship.png"
+                alt="ship"
+                class="service_card_img"
+              />
+              <div class="service_card_description">
+                <h3 class="service_card_title">Корабль</h3>
+                <p class="service_card_text">
+                  Поможем рассчитать доставку при заказе товаров кораблем
+                </p>
+              </div>
+              <a href="#!" class="button">Рассчитать</a>
+            </div>
+            <div class="service_card">
+              <img
+                src="./images/ship.png"
+                alt="ship"
+                class="service_card_img"
+              />
+              <div class="service_card_description">
+                <h3 class="service_card_title">Корабль</h3>
+                <p class="service_card_text">
+                  Поможем рассчитать доставку при заказе товаров кораблем
+                </p>
+              </div>
+              <a href="#!" class="button">Рассчитать</a>
+            </div>
+            <div class="service_card">
+              <img
+                src="./images/ship.png"
+                alt="ship"
+                class="service_card_img"
+              />
+              <div class="service_card_description">
+                <h3 class="service_card_title">Корабль</h3>
+                <p class="service_card_text">
+                  Поможем рассчитать доставку при заказе товаров кораблем
+                </p>
+              </div>
+              <a href="#!" class="button">Рассчитать</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--======= СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ =======-->
+      <section class="feedback">
+        <div class="container">
+          <form
+            class="feedback_form"
+            id="feedbackForm"
+            aria-labelledby="contactTitle"
+          >
+            <h2 id="contactTitle" class="feedback_title">Связаться с нами</h2>
+
+            <div class="input_fields">
+              <input
+                class="contact_form_input"
+                id="fullName"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                placeholder="Иванов Иван Иванович"
+                required
+              />
+              <input
+                class="contact_form_input"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+              />
+              <textarea
+                class="contact_form_textarea"
+                id="message"
+                name="message"
+                rows="6"
+                type="text"
+                placeholder="Напишите ваше сообщение..."
+                required
+              ></textarea>
+            </div>
+
+            <p
+              class="contact_form_status"
+              id="formStatus"
+              aria-live="polite"
+            ></p>
+            <button type="submit" class="button">Рассчитать</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!--======= ПОДВАЛ САЙТА =======-->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer_copyright">© 2025 рассчитисто</p>
+        <div class="footer_socials">
+          <a href="index.html" class="footer_social_icon">
+            <img src="./images/instagram.svg" alt="logo" />
+          </a>
+          <a href="index.html" class="footer_social_icon">
+            <img src="./images/facebook.svg" alt="logo" />
+          </a>
+          <a href="index.html" class="footer_social_icon">
+            <img src="./images/youtube.svg" alt="logo" />
+          </a>
+        </div>
+        <a href="#!" class="footer_return">Политика возврата</a>
+      </div>
+    </footer>
+  </body>
+</html>
