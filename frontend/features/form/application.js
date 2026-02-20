@@ -1,19 +1,30 @@
-import { sendFeedback } from "./data.js";
+import { fetchWithTimeout } from "./data.js";
 
-export function submitFeedback(data) {
+export async function submitFeedback(data) {
   if (!data.name || data.name.length < 2 || data.name.length > 30) {
     throw new Error("ФИО должно быть минимум 2 символа и не больне 30");
   }
   if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     throw new Error("Введите корректый Email");
   }
-  if (!data.message || data.message.length < 10 || data.message.length > 60) {
-    throw new Error("Сообщение болжно быть минимум 10 символов и не больше 60");
+
+  console.log(data.type);
+
+  const allowedTypes = ["Одежда", "Обувь", "Другое"];
+  if (!allowedTypes.includes(data.type)) {
+    throw new Error("Выберите тип товара");
   }
 
-  return sendFeedback({
-    name: data.name,
-    email: data.email,
-    message: data.message,
-  });
+  const checkPositiveNumber = (value, label) => {
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error(`Введите ${label} товара`);
+    }
+  };
+
+  checkPositiveNumber(data.heigth, "высоту");
+  checkPositiveNumber(data.width, "ширину");
+  checkPositiveNumber(data.lenght, "длинну");
+  checkPositiveNumber(data.weight, "вес");
+
+  return fetchWithTimeout(data);
 }

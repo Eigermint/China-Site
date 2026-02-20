@@ -4,147 +4,207 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./script.js"></script>
-    <script type="module" src="./core/burger-menu.js"></script>
+    <script type="module" defer src="./script.js"></script>
+    <script type="module" defer src="./core/burger-menu.js"></script>
     <title>Document</title>
   </head>
   <body>
-    <!--======= ВЕРХНЕЕ МЕНЮ =======-->
+    <!-- ======= ВЕРХНЕЕ МЕНЮ ======= -->
+
     <header class="header">
       <div class="container">
-        <a href="index.html" class="logo">
-          <img src="./images/logo.svg" alt="logo" />
-          рассчитисто
+        <!-- -------- Логотип -------- -->
+
+        <a href="index.html" class="header__logo">
+          <img src="./images/logo.svg" class="logo__image" alt="logo" />
+          <span class="logo__text">CNcheT</span>
         </a>
-        <nav class="header_nav" id="siteNav">
-          <a href="#!" class="header_link">Виды услуг</a>
-          <a href="#!" class="header_link">О нас</a>
-          <a href="#!" class="button">Рассчитать</a>
-        </nav>
-        <button class="burger-menu" type="button">
-          <img class="burger-menu__icon" src="./images/burger.svg" alt="" />
+
+        <!-- ------- Бургер меню ------- -->
+        <button
+          class="burger__button"
+          type="button"
+          aria-controls="header-menu"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <img src="./images/burger.svg" class="burger__icon" alt="" />
         </button>
+
+        <!-- -------- Навигационное меню ------- -->
+        <nav id="header-menu" class="header__menu" aria-label="Главное меню">
+          <ul class="menu__list">
+            <li class="menu__item">
+              <a href="#services" class="menu__link">Виды услуг</a>
+            </li>
+            <li class="menu__item">
+              <a href="#welcome" class="menu__link">О нас</a>
+            </li>
+            <li class="menu__item">
+              <a href="#feedback" class="button">Рассчитать</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
+
     <!--======= ОСНОВНОЙ КОНТЕНТ САЙТА =======-->
     <main class="main">
       <!--======= ПРИВЕТСТВЕННАЯ СЕКЦИЯ =======-->
-      <section class="welcome">
+      <section id="welcome" class="welcome">
         <div class="container">
-          <div class="welcome_desc">
-            <div class="welcome_head">
-              <h1 class="welcome_title">РАСЧЕТ</h1>
-              <h2 class="welcome_subtitle">ДОСТАВКИ ИЗ КИТАЯ</h2>
+          <!-- -------- Контент приветственной секции ------- -->
+          <div class="welcome__desc">
+            <div class="welcome__head">
+              <h1 class="welcome__title">РАСЧЕТ</h1>
+              <h2 class="welcome__subtitle">ДОСТАВКИ ИЗ КИТАЯ</h2>
             </div>
-            <p class="welcome_text">
+            <p class="welcome__text">
               Мы с удовольствием рассчитаем вам любую доставку за скромную
-              плату!
+              плату, а также поможем с выбором службы быстро и качественно!
             </p>
-            <a href="#!" class="button">Рассчитать</a>
+            <a href="#feedback" class="button">Рассчитать</a>
           </div>
-          <img src="./images/boxes image.png" alt="boxes" class="welcome_img" />
+          <img
+            src="./images/boxes image.png"
+            alt="Изображение коробок"
+            class="welcome__image"
+          />
         </div>
       </section>
       <!--======= СЕКЦИЯ ВИДОВ УСЛУГ =======-->
-      <section class="services">
+      <section class="services" id="services">
         <div class="container">
-          <div class="services_head">
-            <h2 class="services_title">Широкий Выбор Расчета Доставки</h2>
-            <p class="services_text">
+          <!-- -------- Заколовок ------- -->
+          <div class="services__head">
+            <h2 class="services__title">Широкий Выбор Расчета Доставки</h2>
+            <p class="services__text">
               Рассчитаем любой вид доставки из Китая точно и быстро
             </p>
           </div>
-          <div class="cards_wrapper">
-            <div class="service_card">
-              <img
-                src="./images/ship.png"
-                alt="ship"
-                class="service_card_img"
-              />
-              <div class="service_card_description">
-                <h3 class="service_card_title">Корабль</h3>
-                <p class="service_card_text">
-                  Поможем рассчитать доставку при заказе товаров кораблем
-                </p>
+          <!-- -------- Карточки  ------- -->
+          <ul class="services__list">
+            <!-- -------- Карточка 1  ------- -->
+            <li class="services__item">
+              <div class="card">
+                <img src="./images/ship.png" alt="" class="card__image" />
+                <div class="card__description">
+                  <h3 class="card__title">Корабль</h3>
+                  <p class="card__text">
+                    Поможем рассчитать доставку при заказе товаров кораблем
+                  </p>
+                </div>
+                <a href="#feedback" class="button">Рассчитать</a>
               </div>
-              <a href="#!" class="button">Рассчитать</a>
-            </div>
-            <div class="service_card">
-              <img
-                src="./images/ship.png"
-                alt="ship"
-                class="service_card_img"
-              />
-              <div class="service_card_description">
-                <h3 class="service_card_title">Корабль</h3>
-                <p class="service_card_text">
-                  Поможем рассчитать доставку при заказе товаров кораблем
-                </p>
+            </li>
+
+            <!-- -------- Карточка 2  ------- -->
+            <li class="services__item">
+              <div class="card">
+                <img src="./images/plane.png" alt="" class="card__image" />
+                <div class="card__description">
+                  <h3 class="card__title">Самолет</h3>
+                  <p class="card__text">
+                    Поможем рассчитать доставку при заказе товаров самолетом
+                  </p>
+                </div>
+                <a href="#feedback" class="button">Рассчитать</a>
               </div>
-              <a href="#!" class="button">Рассчитать</a>
-            </div>
-            <div class="service_card">
-              <img
-                src="./images/ship.png"
-                alt="ship"
-                class="service_card_img"
-              />
-              <div class="service_card_description">
-                <h3 class="service_card_title">Корабль</h3>
-                <p class="service_card_text">
-                  Поможем рассчитать доставку при заказе товаров кораблем
-                </p>
+            </li>
+            <!-- -------- Карточка 3  ------- -->
+            <li class="services__item">
+              <div class="card">
+                <img src="./images/train.png" alt="" class="card__image" />
+                <div class="card__description">
+                  <h3 class="card__title">Поезд</h3>
+                  <p class="card__text">
+                    Поможем рассчитать доставку при заказе товаров поездом
+                  </p>
+                </div>
+                <a href="#feedback" class="button">Рассчитать</a>
               </div>
-              <a href="#!" class="button">Рассчитать</a>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
       <!--======= СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ =======-->
-      <section class="feedback">
+      <section class="feedback" id="feedback">
         <div class="container">
+          <!-- -------- Форма обратной связи  ------- -->
           <form
-            class="feedback_form"
+            class="form"
             id="feedbackForm"
             aria-labelledby="contactTitle"
+            novalidate
           >
-            <h2 id="contactTitle" class="feedback_title">Связаться с нами</h2>
+            <h2 id="contactTitle" class="form__title">Связаться с нами</h2>
 
-            <div class="input_fields">
+            <div class="form__inputs">
+              <label class="visually-hidden" for="fullName">ФИО</label>
               <input
-                class="contact_form_input"
                 id="fullName"
+                class="form__input"
                 name="full_name"
                 type="text"
                 autocomplete="name"
                 placeholder="Иванов Иван Иванович"
                 required
               />
+              <label class="visually-hidden" for="email">Email</label>
               <input
-                class="contact_form_input"
                 id="email"
+                class="form__input"
                 name="email"
                 type="email"
                 autocomplete="email"
                 placeholder="name@example.com"
                 required
               />
-              <textarea
-                class="contact_form_textarea"
-                id="message"
-                name="message"
-                rows="6"
-                type="text"
-                placeholder="Напишите ваше сообщение..."
+              <label class="visually-hidden" for="service-type"
+                >Вид услуги:</label
+              >
+              <select id="service-type" class="form__select" name="type">
+                <option value="">Тип товара</option>
+                <option value="Одежда">Одежда</option>
+                <option value="Обувь">Обувь</option>
+                <option value="Другое">Другое</option>
+              </select>
+              <label class="visually-hidden" for="height">Высота</label>
+              <div class="form__height-widtch">
+                <input
+                  id="height"
+                  class="form__input"
+                  name="height"
+                  placeholder="Высота"
+                  required
+                />
+                <label class="visually-hidden" for="width">Ширина</label>
+                <input
+                  id="width"
+                  class="form__input"
+                  name="width"
+                  placeholder="Ширина"
+                  required
+                />
+              </div>
+              <label class="visually-hidden" for="lenght">Длинна</label>
+              <input
+                id="lenght"
+                class="form__input"
+                name="lenght"
+                placeholder="Длинна"
                 required
-              ></textarea>
+              />
+              <label class="visually-hidden" for="weight">Вес</label>
+              <input
+                id="weight"
+                class="form__input"
+                name="weight"
+                placeholder="Вес"
+                required
+              />
             </div>
-
-            <p
-              class="contact_form_status"
-              id="formStatus"
-              aria-live="polite"
-            ></p>
+            <p id="formStatus" class="form__status" aria-live="polite"></p>
             <button type="submit" class="button">Рассчитать</button>
           </form>
         </div>
@@ -153,19 +213,19 @@
     <!--======= ПОДВАЛ САЙТА =======-->
     <footer class="footer">
       <div class="container">
-        <p class="footer_copyright">© 2025 рассчитисто</p>
-        <div class="footer_socials">
-          <a href="index.html" class="footer_social_icon">
-            <img src="./images/instagram.svg" alt="logo" />
+        <p class="footer__copyright">© 2025</p>
+        <nav class="socials" aria-label="Социальные сети">
+          <a href="index.html" class="socials__link" aria-label="instagramm">
+            <img src="./images/instagram.svg" class="socials__icon" alt="" />
           </a>
-          <a href="index.html" class="footer_social_icon">
-            <img src="./images/facebook.svg" alt="logo" />
+          <a href="index.html" class="socials__link" aria-label="facebook">
+            <img src="./images/facebook.svg" class="socials__icon" alt="" />
           </a>
-          <a href="index.html" class="footer_social_icon">
-            <img src="./images/youtube.svg" alt="logo" />
+          <a href="index.html" class="socials__link" aria-label="youtube">
+            <img src="./images/youtube.svg" class="socials__icon" alt="" />
           </a>
-        </div>
-        <a href="#!" class="footer_return">Политика возврата</a>
+        </nav>
+        <a href="#!" class="footer__agreement">Договор</a>
       </div>
     </footer>
   </body>

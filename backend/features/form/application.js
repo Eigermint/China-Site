@@ -5,22 +5,22 @@ const { koefShoes, koefClothes, koefOther } = require("./constants");
 async function sendNameEmail(data, config) {
   try {
     const p =
-      data.weight / ((data.length * data.width * data.height) / 1000000);
+      data.weight / ((data.lenght * data.width * data.heigth) / 1000000);
     logger.info(`Плотность расчитана ${p}`);
     let resultCalculating;
     let foundKey;
 
-    if (data.type === "обувь") {
+    if (data.type === "Обувь") {
       foundKey = Object.keys(koefShoes).find((key) => koefShoes[key](p));
-    } else if (data.type === "одежда") {
+    } else if (data.type === "Одежда") {
       foundKey = Object.keys(koefClothes).find((key) => koefClothes[key](p));
       if (!foundKey) {
-        foundKey = 370 / ((data.length * data.width * data.height) / 1000000);
+        foundKey = 370 / ((data.lenght * data.width * data.heigth) / 1000000);
       }
-    } else if (data.type === "остальное") {
+    } else if (data.type === "Остальное") {
       foundKey = Object.keys(koefOther).find((key) => koefOther[key](p));
       if (!foundKey) {
-        foundKey = 370 / ((data.length * data.width * data.height) / 1000000);
+        foundKey = 270 / ((data.lenght * data.width * data.heigth) / 1000000);
       }
     }
     logger.info(`Найден коэффициент для расчета  ${foundKey}`);
@@ -36,7 +36,7 @@ async function sendNameEmail(data, config) {
       from: config.senderMail,
       to: data.email,
       subject: `Ваш рассчет готов ${data.name}`,
-      text: `Добрый день ${data.name}! Вот ваш рассчет, учитывая все указанные вами ранее данные у нас на сайте - ${resultCalculating} `,
+      text: `Добрый день ${data.name}! Вот ваш расчет, учитывая все указанные вами ранее данные у нас на сайте - ${resultCalculating} $ `,
     };
 
     logger.info("Письмо сформировано для получателя вместе с расчетом");

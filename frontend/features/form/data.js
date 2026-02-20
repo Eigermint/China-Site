@@ -1,21 +1,33 @@
-const API_URL = "/form";
+export async function fetchWithTimeout(data) {
+  const API_URL = "/form";
+  const timeout = 5000;
 
-export async function sendFeedback(payload) {
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeout);
 
-  if (!res.ok) {
-    let msg = "Ошибка отправки";
-    try {
-      const data = await res.json();
-      msg = data?.message || msg;
-    } catch (_) {
-      throw new Error(msg);
+  try {
+    const responce = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+      signal: controller.signal,
+    });
+
+    if (!responce.ok) {
+      console.log(responce.status);
+      throw new Error(`Ошибка в HTTP ответе`);
     }
-  }
 
-  return res.json().catch(() => null);
+    return await responce.json();
+  } catch (error) {
+    clearTimeout(timeoutId);
+    if (error.name === "AbortError") {
+      throw new Error(`Запрос превысил таймаут`);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }

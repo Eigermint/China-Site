@@ -1,112 +1,300 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-/* ОБЩИЕ СТИЛИ */
+/* ====================== TOKENS (Design System) ======================= */
 
-* {
-  margin: 0;
-  padding: 0;
+:root {
+  /*  ------------ Layout ------------ */
+  --container: 1140px;
+  --container-pad: 16px;
+  --header-height: 80px;
+  --footer-height: 80px;
+
+  /* ------------ Colors ------------ */
+  --color-background: #ffffff;
+  --color-background-dark: #383838;
+  --color-surface: #f4f4f4;
+  --color-text-black: #111111;
+  --color-text-white: #ffffff;
+  --color-accent: #f50;
+  --color-border: #383838;
+
+  /* ------------ Focus ------------ */
+  --color-focus: #2ecc71;
+
+  /* ------------ Typography ------------ */
+  --font-family: "Montserrat", system-ui, -apple-system, Arial, sans-serif;
+
+  /* ------------ Font size ------------ */
+  --font-size-small: 16px;
+  --font-size-base: 20px;
+
+  /* ------------ Headings ------------ */
+  --font-size-h1-base: 64px;
+  --font-size-h2-base: 32px;
+  --font-size-h3-base: 24px;
+  --font-size-h1-small: 48px;
+  --font-size-h2-small: 24px;
+  --font-size-h3-small: 20px;
+  /* ------------ Line height ------------ */
+  --line-height: 1.4;
+
+  /* ------------ Font weight ------------ */
+  --font-weight-500: 500;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+
+  /* ------------ Letter spacing ------------ */
+  --letter-spacing-05: 0.05em;
+  --letter-spacing-20: 0.2em;
+  --letter-spacing-25: 0.25em;
+
+  /* ------------ Spacing ------------ */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-120: 120px;
+  --space-160: 160px;
+
+  /* ------------ Section spacing ------------ */
+  --section-pad: clamp(80px, 8vw, 160px);
+
+  /* ------------ Radius ------------ */
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+
+  /* ------------ Borders ------------ */
+  --border-2: 2px solid var(--color-border);
+  --border-underline-links-2: 2px;
+
+  /* ------------ Shadows ------------ */
+  --shadow-1: 4px 4px 4px rgba(0, 0, 0, 0.25);
+  --shadow-2: 10px 10px 18px rgba(0, 0, 0, 0.22);
+
+  /* ------------ Icon size ------------ */
+  --icon-32: 32px;
+  --icon-40: 40px;
+  --icon-48: 48px;
+
+  /* ------------ Transition ------------ */
+  --transition-02: 0.2s ease;
+  --transition-035: 0.35s ease;
+
+  /* ------------ Z-index levels ------------ */
+  --z-index-1: 1;
+  --z-index-10: 10;
+  --z-index-100: 100;
+
+  /* ------------ Readability ------------ */
+  --text-max: 60ch;
+
+  /* ------------ Tap/click target size ------------ */
+  --tap: 44px;
+}
+
+/* ====================== RESET + BASE ======================= */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-500);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text-black);
+  background: var(--color-background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
-  color: white;
+  color: inherit;
   text-decoration: none;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
+  max-width: 100%;
 }
 
-.container {
-  max-width: 1140px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 16px;
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }
+
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+textarea {
+  resize: none;
+}
+
+:focus-visible {
+  outline: auto var(--color-focus);
+}
+
+/* ====================== САЙТ ======================= */
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ------------ Стили кнопки ----------- */
 
 .button {
   box-sizing: border-box;
-
-  border-radius: 16px;
-  padding: 16px 32px;
-  width: 190px;
-  height: 56px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
-  box-shadow: 4px 4px 4px 0 rgba(0, 0, 0, 0.25);
-  background: #f50;
+  border-radius: var(--radius-24);
+  padding: var(--space-16) var(--space-24);
 
-  text-align: center;
+  letter-spacing: var(--letter-spacing-05);
 
-  border: none;
-  color: #fff;
-  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  background: var(--color-accent);
+
+  color: var(--color-text-white);
   font: inherit;
 
-  font-weight: 700;
+  font-weight: var(--font-weight-700);
+  transition: background-color var(--transition-02), var(--transition-02),
+    box-shadow var(--transition-02);
 }
 
-/* ШАПКА САЙТА */
+.button:hover {
+  background: #e64a00;
+  transform: translateY(-1px);
+  box-shadow: 6px 6px 10px 0 rgba(0, 0, 0, 0.25);
+}
+
+.button:active {
+  background: #cc4100;
+  transform: translateY(1px);
+  box-shadow: 3px 3px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ====================== ШАПКА САЙТА ======================= */
 
 .header {
-  padding: 24px 0;
-  background-image: url("./images/Menu\ background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.logo {
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  background: var(--color-background-dark);
+  color: var(--color-text-white);
+  font-weight: var(--font-weight-700);
+  letter-spacing: var(--letter-spacing-05);
+  position: relative;
 }
 
 .header .container {
-  height: 100%;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
 }
 
-.header_nav {
+/* ------------ Логотип ------------ */
+
+.header__logo {
   display: flex;
   align-items: center;
-  gap: 32px;
-}
-.header_link {
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  gap: var(--space-16);
 }
 
-.burger-menu {
+.logo__image {
+  height: var(--icon-48);
+  width: var(--icon-48);
+}
+
+/* ------------ Бургер меню ------------ */
+
+.burger__button {
   display: none;
+  width: var(--tap);
+  height: var(--tap);
+
+  align-items: center;
+  justify-content: center;
 }
 
-/* ПРИВЕТСТВЕННАЯ СЕКЦИЯ */
-
-.main {
+.burger__icon {
+  height: var(--icon-48);
+  width: var(--icon-48);
 }
+
+/* ------------ Навигационное меню ------------ */
+
+.menu__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+.menu__link {
+  display: inline-block;
+  border-bottom: var(--border-underline-links-2) solid transparent;
+  transition: color var(--transition-035), border-color var(--transition-035),
+    transform var(--transition-035);
+}
+
+.menu__link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* ====================== ПРИВЕТСТВЕННАЯ СЕКЦИЯ ======================= */
+
 .welcome {
+  position: relative;
   overflow: hidden;
   display: flex;
+  padding-block: var(--section-pad);
   align-items: center;
   min-height: 100svh;
-  max-height: 900px;
 
   background-image: url("./images/background-map.svg");
   background-repeat: no-repeat;
@@ -114,121 +302,161 @@ img {
   background-size: cover;
 }
 
-.welcome__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-}
-
 .welcome .container {
   position: relative;
-  padding: 80px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  column-gap: 170px;
-  row-gap: 80px;
   flex-wrap: wrap;
+  row-gap: var(--space-120);
+  column-gap: var(--space-160);
 }
-.welcome_desc {
+
+/* ------------ Контент приветственной секции ------------ */
+
+.welcome__desc {
   display: flex;
   flex-direction: column;
-  gap: 32px;
   justify-content: center;
   align-items: center;
-  max-width: 490px;
+  gap: var(--space-32);
+
+  max-width: 520px;
 }
-.welcome_title {
-  font-weight: 700;
-  font-size: 64px;
-  letter-spacing: 0.25em;
+
+.welcome__title {
+  font-size: var(--font-size-h1-base);
+  letter-spacing: var(--letter-spacing-25);
   text-align: center;
 }
-.welcome_subtitle {
-  font-weight: 500;
-  font-size: 32px;
-  letter-spacing: 0.22em;
+.welcome__subtitle {
+  font-size: var(--font-size-h2-base);
+  letter-spacing: var(--letter-spacing-20);
   text-align: center;
 }
-.welcome_text {
+.welcome__text {
   text-align: center;
 }
 
-.welcome_img {
-}
-
-/* СЕКЦИЯ ВИДОВ УСЛУГ */
+/* ====================== СЕКЦИЯ ВИДОВ УСЛУГ ======================= */
 
 .services {
-  padding: 120px 0;
+  padding-block: var(--section-pad);
 }
 .services .container {
   display: flex;
   flex-direction: column;
-  gap: 48px;
-}
-.services_head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-.services_title {
-  font-weight: 800;
-  font-size: 32px;
-  color: #f50;
-}
-.services_text {
-  width: 400px;
-}
-.cards_wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  justify-content: center;
-}
-.service_card {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: 320px;
-  height: 500px;
-  border-radius: 16px;
-  box-shadow: 4px 4px 4px 0 rgba(0, 0, 0, 0.25);
-  background: #f4f4f4;
-  padding: 8px;
-}
-.service_card_img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 16px;
-}
-.service_card_description {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: center;
-}
-.service_card_title {
-  font-weight: 700;
-  font-size: 24px;
-  color: #f50;
-}
-.service_card_text {
-  width: 250px;
+  gap: var(--space-48);
 }
 
-/* СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ */
+/* ------------ Заголовок ------------ */
+
+.services__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  text-align: center;
+}
+.services__title {
+  font-size: var(--font-size-h2-base);
+  font-weight: var(--font-weight-800);
+  color: var(--color-accent);
+}
+.services__text {
+  max-width: 400px;
+}
+
+/* ------------ Карточки ------------ */
+
+.services__list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-48);
+  flex-wrap: wrap;
+}
+
+/* ------------ Карточка ------------ */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+
+  height: auto;
+  width: clamp(280px, 75vw, 320px);
+
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: var(--border-2);
+  border-radius: var(--radius-32);
+  box-shadow: var(--shadow-1);
+
+  transition: transform var(--transition-02), box-shadow var(--transition-02),
+    border-color var(--transition-02);
+}
+
+/* ------------ Контент карточки ------------ */
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+
+  border: var(--border-2);
+  border-radius: var(--radius-24);
+
+  transition: border-color var(--transition-02);
+}
+
+.card__description {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-align: center;
+}
+.card__title {
+  font-weight: var(--font-weight-800);
+  font-size: var(--font-size-h3-base);
+
+  transition: color var(--transition-02);
+}
+.card__text {
+  max-width: 250px;
+}
+
+.card .button {
+  margin-top: auto;
+}
+
+/* ------------ Взаимодействие с карточкой ------------ */
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--color-accent);
+}
+
+.card:hover .card__image,
+.card:focus-within .card__image {
+  border-color: var(--color-accent);
+}
+
+.card:hover .card__title,
+.card:focus-within .card__title {
+  color: var(--color-accent);
+}
+
+/* ====================== СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ ======================= */
 
 .feedback {
   min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   background-image: url("./images/pngwing.com\ 1.png");
   background-repeat: no-repeat;
   background-position: center;
@@ -236,91 +464,132 @@ img {
 }
 
 .feedback .container {
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.feedback_title {
-  font-weight: 800;
-  font-size: 32px;
-  text-align: center;
-  color: #fff;
-}
-.feedback_form {
-  box-sizing: border-box;
-  width: 400px;
-  box-shadow: 4px 4px 4px 0 rgba(0, 0, 0, 0.25);
-  background: #4999d4;
-  border-radius: 32px;
-  padding: 24px 16px;
+/* ------------ Форма обратной связи ------------ */
+
+.form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-8);
+
+  width: clamp(280px, 75vw, 400px);
+  padding: var(--space-16) var(--space-16);
+  background: var(--color-surface);
+
+  border: var(--border-2);
+  border-radius: var(--radius-32);
+  box-shadow: var(--shadow-1);
+
+  transition: transform var(--transition-02), box-shadow var(--transition-02),
+    border-color var(--transition-02);
 }
-.input_fields {
+
+/* ------------ Контент формы ------------ */
+
+.form__title {
+  font-weight: var(--font-weight-700);
+  font-size: var(--font-size-h2-base);
+  text-align: center;
+
+  transition: color var(--transition-02);
+}
+
+.form__inputs {
   display: flex;
   flex-direction: column;
+  gap: var(--space-8);
+
   width: 100%;
-  gap: 16px;
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
-}
-.contact_form_input {
-  border-radius: 16px;
-  padding: 10px;
-
-  border: none;
-  background: white;
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
 }
 
-.contact_form_textarea {
-  border-radius: 16px;
-  padding: 10px;
-  border: none;
-  background: white;
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
-  resize: none;
+.form__input {
+  border-radius: var(--radius-16);
+  padding: var(--space-8);
+
+  border: var(--border-2);
+  background: var(--color-background);
+
+  width: 100%;
+
+  transition: border-color var(--transition-02), box-shadow var(--transition-02);
 }
 
-.input_fields::placeholder,
-.contact_form_input::placeholder,
-.contact_form_textarea::placeholder {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
+.form__input::placeholder {
+  text-align: center;
 }
 
-.button {
-}
-.contact_form_status {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 20px;
-  color: white;
+.form__select {
+  border-radius: var(--radius-16);
+  padding: var(--space-8);
+
+  border: var(--border-2);
+  background: var(--color-background-dark);
+  color: var(--color-text-white);
+  letter-spacing: var(--letter-spacing-05);
+  font-weight: var(--font-weight-700);
+
+  background-image: url(./images/Arrow.svg);
+  background-repeat: no-repeat;
+  background-position: right 0px center;
+  background-size: var(--icon-32);
+
+  appearance: none;
+
+  transition: border-color var(--transition-02), box-shadow var(--transition-02);
 }
 
-/* ФУТЕР */
+.form__height-widtch {
+  display: flex;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.form__status {
+  font-weight: var(--font-weight-700);
+  text-align: center;
+}
+
+/* ------------ Скрытие лейблов ------------ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------ Взаимодействие с формой ------------ */
+
+.form:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--color-accent);
+}
+
+.form:hover .form__title {
+  color: var(--color-accent);
+}
+
+/* ====================== ПОДВАЛ САЙТА ======================= */
 
 .footer {
   padding: 24px 0;
-  background-image: url("./images/Menu\ background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #383838;
+  font-weight: var(--font-weight-700);
+  letter-spacing: var(--letter-spacing-05);
+  color: var(--color-text-white);
+  text-align: center;
 }
 .footer .container {
   height: 100%;
@@ -328,128 +597,130 @@ img {
   align-items: center;
   justify-content: space-between;
 }
-.footer_copyright {
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-align: center;
-  color: white;
-}
-.footer_socials {
+
+/* ------------ Контент подвала ------------ */
+
+.socials {
   display: flex;
-  gap: 24px;
-}
-.footer_social_icon {
-}
-.footer_return {
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-align: center;
-  color: #fff;
+  gap: var(--space-24);
 }
 
-@media (max-width: 1028px) {
-  .burger-menu {
-    display: block;
-    background-color: transparent;
-    padding: 0;
-    border: none;
+.socials__icon {
+  width: var(--icon-48);
+  height: var(--icon-48);
+}
 
+/* ====================== АДАПТИВНОСТЬ ======================= */
+
+@media (max-width: 768px) {
+  /* ------------ Бургер меню ------------ */
+
+  .header {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+  }
+
+  .burger__button {
+    display: inline-block;
+  }
+
+  .header__menu {
     position: absolute;
-    top: 20px;
-    right: 10px;
+    top: 99%;
+    left: 0;
+    right: 0;
+
+    opacity: 0;
+
+    z-index: 1;
+    background-color: var(--color-background-dark);
+    padding-bottom: var(--space-16);
+    pointer-events: none;
+
+    transform: translateY(-8px);
   }
 
-  .burger-menu__icon {
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .header--mobile .header_nav {
-    display: flex;
+  .menu__list {
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-16);
   }
 
-  .header--mobile .container {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .logo {
-    align-self: flex-start;
-  }
-
-  .header_nav {
-    display: none;
-  }
-}
-
-@media (max-width: 1028px) {
-  .footer .container {
-    flex-direction: column;
-    gap: 16px;
+  .menu-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0px);
+    transition: transform var(--transition-02), opacity var(--transition-02);
   }
 }
 
 @media (max-width: 550px) {
-  .welcome_title {
-    font-size: 48px;
-  }
-  .welcome_subtitle {
-    font-size: 24px;
-  }
-  .welcome_text {
-    font-size: 16px;
+  body {
+    font-size: var(--font-size-small);
   }
 
-  .welcome_img {
-    width: 250px;
+  /* ====================== ШАПКА САЙТА ======================= */
+
+  .logo__image {
+    height: var(--icon-40);
+    width: var(--icon-40);
   }
 
-  .services {
-    padding: 80px 0;
+  .burger__icon {
+    height: var(--icon-40);
+    width: var(--icon-40);
   }
 
-  .services_title {
-    font-size: 24px;
+  /* ====================== ПРИВЕТСТВЕННАЯ СЕКЦИЯ ======================= */
+
+  .welcome__desc {
+    max-width: 420px;
   }
 
-  .services_text {
-    font-size: 16px;
-    width: 300px;
+  .welcome__title {
+    font-size: var(--font-size-h1-small);
+  }
+  .welcome__subtitle {
+    font-size: var(--font-size-h2-small);
   }
 
-  .service_card_text {
-    font-size: 16px;
+  .welcome__image {
+    max-width: 240px;
   }
 
-  .feedback_form {
-    width: 300px;
+  /* ====================== СЕКЦИЯ ВИДОВ УСЛУГ ======================= */
+
+  .services__title {
+    font-size: var(--font-size-h2-small);
   }
 
-  .feedback_title {
-    font-size: 24px;
+  .card__title {
+    font-size: var(--font-size-h3-small);
   }
-  .input_fields {
-    font-size: 16px;
-  }
-  .contact_form_input {
-    font-size: 16px;
+  .card__text {
+    max-width: 240px;
   }
 
-  .contact_form_textarea {
-    font-size: 16px;
+  /* ====================== СЕКЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ ======================= */
+
+  .form__title {
+    font-size: var(--font-size-h2-small);
   }
 
-  .input_fields::placeholder,
-  .contact_form_input::placeholder,
-  .contact_form_textarea::placeholder {
-    font-size: 16px;
+  /* ====================== ПОДВАЛ САЙТА ======================= */
+
+  .footer .container {
+    flex-direction: column;
+    gap: var(--space-16);
   }
 
-  .button {
+  .socials {
+    display: flex;
+    gap: var(--space-24);
   }
-  .contact_form_status {
-    font-size: 16px;
+
+  .socials__icon {
+    width: var(--icon-40);
+    height: var(--icon-40);
   }
 }

@@ -1,5 +1,5 @@
 const v = require("./application");
-const types = ["обувь", "одежда", "остальное"];
+const types = ["Обувь", "Одежда", "Остальное"];
 
 const koefShoes = {
   320: (value) => value <= 100,
@@ -17,7 +17,6 @@ const koefShoes = {
 };
 
 const koefOther = {
-  270: (value) => value >= 10 && value <= 100,
   2.6: (value) => value > 100 && value <= 110,
   2.5: (value) => value > 110 && value <= 120,
   2.4: (value) => value > 120 && value <= 130,
@@ -38,7 +37,6 @@ const koefOther = {
 };
 
 const koefClothes = {
-  370: (value) => value <= 100,
   3.7: (value) => value > 100 && value <= 120,
   3.6: (value) => value > 120 && value <= 140,
   3.5: (value) => value > 140 && value <= 150,
